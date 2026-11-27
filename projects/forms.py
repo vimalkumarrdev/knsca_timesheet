@@ -15,7 +15,8 @@ class ClientForm(forms.ModelForm):
 
 
 class ProjectForm(forms.ModelForm):
-    client = forms.ModelChoiceField(queryset=Client.objects.order_by("name"), required=True, label="Client")
+    client = forms.ModelChoiceField(queryset=Client.objects.order_by(
+        "name"), required=True, label="Client")
 
     class Meta:
         model = Project
@@ -28,6 +29,22 @@ class ProjectForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["client"].empty_label = "Select Client"
+
+    def clean(self):
+        cleaned_data = super().clean()
+        name = cleaned_data.get("name")
+        client = cleaned_data.get("client")
+        if name and client and Project.objects.filter(
+            name=name, client=client
+        ).exclude(pk=self.instance.pk).exists():
+            self.add_error(
+                "name",
+                forms.ValidationError(
+                    "A project with this name already exists for this client.",
+                    code="unique",
+                ),
+            )
+        return cleaned_data
 
 
 ProjectInlineFormSet = inlineformset_factory(
@@ -49,4 +66,5 @@ class ProjectBulkForm(forms.ModelForm):
         }
 
 
-ProjectBulkFormSet = modelformset_factory(Project, form=ProjectBulkForm, extra=0)
+ProjectBulkFormSet = modelformset_factory(
+    Project, form=ProjectBulkForm, extra=0)

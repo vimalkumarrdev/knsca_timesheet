@@ -6,31 +6,33 @@
 
     <form method="post">
         {% csrf_token %}
-        <div class="form-group">
-            <label for="{{ form.name.id_for_label }}">Project name</label>
-            {{ form.name }}
-            {% if form.name.errors %}
-                <ul class="errorlist">
-                    {% for error in form.name.errors %}<li>{{ error }}</li>{% endfor %}
-                </ul>
-            {% endif %}
-        </div>
+
         <div class="form-group">
             <label for="{{ form.client.id_for_label }}">Client</label>
             {{ form.client }}
             {% if form.client.errors %}
-                <ul class="errorlist">
-                    {% for error in form.client.errors %}<li>{{ error }}</li>{% endfor %}
-                </ul>
+            <ul class="errorlist">
+                {% for error in form.client.errors %}<li>{{ error }}</li>{% endfor %}
+            </ul>
             {% endif %}
         </div>
+        <div class="form-group">
+            <label for="{{ form.name.id_for_label }}">Project name</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+            <ul class="errorlist">
+                {% for error in form.name.errors %}<li>{{ error }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+
         <div class="form-group">
             <label>Status</label>
             {{ form.status }}
             {% if form.status.errors %}
-                <ul class="errorlist">
-                    {% for error in form.status.errors %}<li>{{ error }}</li>{% endfor %}
-                </ul>
+            <ul class="errorlist">
+                {% for error in form.status.errors %}<li>{{ error }}</li>{% endfor %}
+            </ul>
             {% endif %}
         </div>
 
@@ -39,7 +41,8 @@
         {% endif %}
 
         <button type="submit" class="btn btn-primary">Save</button>
-        <a href="{% url 'projects:list' %}" class="btn" style="background:transparent; color:var(--color-text-muted);">Cancel</a>
+        <a href="{% url 'projects:list' %}" class="btn"
+            style="background:transparent; color:var(--color-text-muted);">Cancel</a>
     </form>
 </div>
 {% endblock %}

@@ -32,7 +32,7 @@ class Project(models.Model):
         IN_PROGRESS = "IN_PROGRESS", "In Progress"
         COMPLETED = "COMPLETED", "Completed"
 
-    name = models.CharField(max_length=100, unique=True)
+    name = models.CharField(max_length=100)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.IN_PROGRESS)
     client = models.ForeignKey(
         Client, null=True, blank=True,
@@ -51,6 +51,13 @@ class Project(models.Model):
 
     class Meta:
         ordering = ["name"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["client", "name"],
+                name="unique_project_name_per_client",
+                violation_error_message="A project with this name already exists for this client.",
+            ),
+        ]
 
     def __str__(self):
         if self.client:
