@@ -7,6 +7,7 @@ app_name = "accounts"
 
 urlpatterns = [
     path("login/", LoginView.as_view(template_name="accounts/login.html"), name="login"),
+    path("password-reset/", views.password_reset, name="password_reset"),
     path("logout/", LogoutView.as_view(), name="logout"),
     path("redirect/", views.redirect_by_role, name="redirect_by_role"),
     path("profile/", views.ProfileView.as_view(), name="profile"),

@@ -41,6 +41,9 @@
             </div>
             <button type="submit" class="btn btn-primary">Log in</button>
         </form>
+        <p class="helptext" style="margin-top: 1rem; text-align: center;">
+            <a href="{% url 'accounts:password_reset' %}">Forgot password?</a>
+        </p>
     </div>
 </div>
 {% endblock %}
